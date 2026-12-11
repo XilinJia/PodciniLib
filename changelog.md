@@ -1,3 +1,8 @@
+# 1.1.10
+
+* minor API change in MediaSpecs
+* Kotlin upped to 2.5.0
+
 # 1.1.9
 
 * cleared unnecessary dependencies

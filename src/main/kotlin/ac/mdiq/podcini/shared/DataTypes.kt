@@ -100,6 +100,7 @@ class MediaSpecs(
     var audioSpecs: List<AudioSpec>? = null,
     var videoSpecs: List<VideoSpec>? = null,
     var muxedSpecs: List<VideoSpec>? = null,
+    var isComplate: Boolean = true
 ): Parcelable {
     @IgnoredOnParcel
     val isInit: Boolean

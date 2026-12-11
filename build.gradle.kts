@@ -1,8 +1,8 @@
 
 plugins {
-    id("com.android.library") version "9.5.1"
-    id("org.jetbrains.kotlin.plugin.parcelize") version "2.4.21"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
+    id("com.android.library") version "9.5.3"
+    id("org.jetbrains.kotlin.plugin.parcelize") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
     id("maven-publish")
 }
 
@@ -49,7 +49,7 @@ android {
 }
 
 buildscript {
-    val kotlinVersion by extra("2.4.21")
+    val kotlinVersion by extra("2.5.0")
     repositories {
         mavenCentral()
     }
@@ -70,7 +70,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.xilinjia"
             artifactId = "PodciniLib"
-            version = "1.1.9"
+            version = "1.1.10"
             afterEvaluate {
                 from(components["release"])
             }
