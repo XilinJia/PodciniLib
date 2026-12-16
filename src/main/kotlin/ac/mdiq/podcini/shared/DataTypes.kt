@@ -39,7 +39,17 @@ data class EpisodeIPC(
     var viewCount: Int = 0,
     var likeCount: Int = 0,
     var mimeType: String? = "",
-    var duration: Int = 0
+    var duration: Int = 0,
+    var chapters: List<ChapterIPC> = listOf(),
+    var accessibility: Int = 0
+): Parcelable
+
+@Parcelize
+data class ChapterIPC(
+    var start: Long = 0,     // milliseconds
+    var title: String? = null,
+    var link: String? = null,
+    var imageUrl: String? = null,
 ): Parcelable
 
 @Parcelize
@@ -100,7 +110,8 @@ class MediaSpecs(
     var audioSpecs: List<AudioSpec>? = null,
     var videoSpecs: List<VideoSpec>? = null,
     var muxedSpecs: List<VideoSpec>? = null,
-    var isComplate: Boolean = true
+    var isComplate: Boolean = true,
+    var accessible: Accessibility = Accessibility.UNKNOWN
 ): Parcelable {
     @IgnoredOnParcel
     val isInit: Boolean
@@ -122,4 +133,14 @@ class FeedSearchResult(
     // feedId will be positive if already subscribed
     @IgnoredOnParcel
     var feedId: Long = 0L
+}
+
+enum class Accessibility(val code: Int) {
+    UNSET(0), UNKNOWN(1), AVAILABLE(2), MEMBERSHIP(3), PAID(4), UPCOMING(5);
+
+    companion object {
+        fun fromCode(code: Int): Accessibility {
+            return Accessibility.entries.firstOrNull { it.code == code } ?: UNSET
+        }
+    }
 }

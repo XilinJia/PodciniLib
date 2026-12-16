@@ -1,3 +1,7 @@
+# 1.2.0
+
+* added amended in Provider API 
+
 # 1.1.10
 
 * minor API change in MediaSpecs

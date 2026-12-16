@@ -59,10 +59,10 @@ buildscript {
 }
 
 dependencies {
-    implementation("io.ktor:ktor-http:3.6.1")
-    implementation("io.ktor:ktor-client-core:3.6.1")
-    implementation("io.ktor:ktor-client-okhttp:3.6.1")
-    implementation("io.ktor:ktor-client-encoding:3.6.1")
+    implementation("io.ktor:ktor-http:3.6.2")
+    implementation("io.ktor:ktor-client-core:3.6.2")
+    implementation("io.ktor:ktor-client-okhttp:3.6.2")
+    implementation("io.ktor:ktor-client-encoding:3.6.2")
 }
 
 publishing {
@@ -70,7 +70,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.xilinjia"
             artifactId = "PodciniLib"
-            version = "1.1.10"
+            version = "1.2.0"
             afterEvaluate {
                 from(components["release"])
             }

@@ -37,6 +37,7 @@ implement API:
 		HTTPAttribs httpAtribsFor(in String url);
 		int canHandleUrl(in String url);
 		@nullable EpisodeIPC buildEpisode(in String url);
+		List<ChapterIPC> getChapters(in String url);
 		@nullable String getEpisodeDescription(in String url);
 		List<CaptionSpec> getCaptionSpecs(in String url);
 		MediaSpecs getMediaSpecs(in String url, in List<String> preferredLocales, in boolean force);
@@ -44,7 +45,7 @@ implement API:
 		@nullable FeedIPC buildFeed(in String url, int index);
 		@nullable FeedIPC feedToUpdate(in String url);
 		List<EpisodeIPC> getEpisodes(in int total, in long since);
-	}
+	}	
 	
 	class XXXProvider: Provider.Stub() { ... }
 	
